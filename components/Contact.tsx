@@ -233,8 +233,15 @@ export default function Contact() {
             </div>
 
             {/* FOOTER INTEGRADO AL FINAL DE LA PANTALLA */}
-            <footer className="pt-4 border-t border-zinc-200 dark:border-zinc-900 text-center text-[11px] text-zinc-500">
-                © 2026 Machine Producciones Audiovisuales.
+            <footer className="pt-4 border-t border-zinc-200 dark:border-zinc-900 flex flex-wrap items-center justify-center gap-3 text-[11px] text-zinc-500">
+                <span>© 2026 Machine Producciones Audiovisuales.</span>
+                <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                <a
+                    href="/admin"
+                    className="hover:text-red-500 dark:hover:text-zinc-300 transition-colors font-medium"
+                >
+                    Panel Admin
+                </a>
             </footer>
         </section>
     );

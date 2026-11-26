@@ -19,13 +19,12 @@ export default function Header() {
 
     useEffect(() => {
         const savedTheme = localStorage.getItem("theme");
-        if (savedTheme === "light") {
-            setIsDark(false);
-            document.documentElement.classList.remove("dark");
-        } else {
-            setIsDark(true);
-            document.documentElement.classList.add("dark");
-        }
+        const shouldBeDark = savedTheme !== "light";
+        document.documentElement.classList.toggle("dark", shouldBeDark);
+        const frame = requestAnimationFrame(() => {
+            setIsDark(shouldBeDark);
+        });
+        return () => cancelAnimationFrame(frame);
     }, []);
 
     const toggleTheme = () => {

@@ -1,10 +1,30 @@
 "use client";
 
-import { projectsData } from "@/data/portfolioData";
+import { useEffect, useState } from "react";
+import { ProjectItem, projectsData } from "@/data/portfolioData";
 import ModelGrid from "./catalog/ModelGrid";
 import Reveal from "./Reveal";
 
 export default function Portfolio() {
+    const [items, setItems] = useState<ProjectItem[]>(projectsData);
+
+    useEffect(() => {
+        let active = true;
+        fetch("/api/portfolio", { cache: "no-store" })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data: ProjectItem[] | null) => {
+                if (active && Array.isArray(data)) {
+                    setItems(data);
+                }
+            })
+            .catch(() => {
+                // Mantiene los datos iniciales si falla la consulta
+            });
+        return () => {
+            active = false;
+        };
+    }, []);
+
     return (
         <section id="portafolio" className="min-h-screen snap-start flex flex-col justify-center py-20 lg:py-24 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-900 relative overflow-hidden transition-colors duration-300">
             <div className="animate-float absolute top-1/4 -left-48 w-96 h-96 bg-red-600/5 rounded-full blur-[140px] pointer-events-none" />
@@ -27,7 +47,7 @@ export default function Portfolio() {
                 </Reveal>
 
                 <Reveal direction="up" delay={150}>
-                    <ModelGrid items={projectsData} />
+                    <ModelGrid items={items} />
                 </Reveal>
             </div>
         </section>

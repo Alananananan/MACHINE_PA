@@ -1,6 +1,7 @@
 "use client";
 
-import { Video } from "lucide-react";
+import Link from "next/link";
+import { Video, Lock } from "lucide-react";
 
 export default function Footer() {
     return (
@@ -25,6 +26,10 @@ export default function Footer() {
                         <a href="#portafolio" className="hover:text-rose-600 dark:hover:text-white transition-colors">Portafolio</a>
                         <a href="#nosotros" className="hover:text-rose-600 dark:hover:text-white transition-colors">Nosotros</a>
                         <a href="#contacto" className="hover:text-rose-600 dark:hover:text-white transition-colors">Contacto</a>
+                        <Link href="/admin" className="inline-flex items-center gap-1 hover:text-rose-600 dark:hover:text-white transition-colors">
+                            <Lock className="w-3 h-3" />
+                            Admin
+                        </Link>
                     </div>
 
                     {/* DERECHOS DE AUTOR */}
