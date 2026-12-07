@@ -124,7 +124,7 @@ export default function Contact() {
                                         className="text-zinc-600 dark:text-zinc-400 text-xs hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors inline-block"
                                         title="Ver Instagram"
                                     >
-                                        @machine.aa_ <span className="text-[10px] text-fuchsia-600 dark:text-fuchsia-400 font-medium ml-1">↗</span>
+                                        @machine.mx_ <span className="text-[10px] text-fuchsia-600 dark:text-fuchsia-400 font-medium ml-1">↗</span>
                                     </a>
                                 </div>
                             </div>
