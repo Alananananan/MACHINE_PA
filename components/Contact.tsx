@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import Link from "next/link";
+import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2, AlertCircle, Lock } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import Reveal from "./Reveal";
 
@@ -42,7 +43,7 @@ export default function Contact() {
     };
 
     return (
-        <section id="contacto" className="h-screen min-h-screen snap-start flex flex-col justify-between pt-20 pb-4 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-900 relative overflow-hidden transition-colors duration-300">
+        <section id="contacto" className="min-h-screen snap-start flex flex-col justify-between pt-20 pb-4 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-900 relative overflow-hidden transition-colors duration-300">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
 
                 <Reveal direction="up" delay={0}>
@@ -236,12 +237,13 @@ export default function Contact() {
             <footer className="pt-4 border-t border-zinc-200 dark:border-zinc-900 flex flex-wrap items-center justify-center gap-3 text-[11px] text-zinc-500">
                 <span>© 2026 Machine Producciones Audiovisuales.</span>
                 <span className="text-zinc-300 dark:text-zinc-700">•</span>
-                <a
+                <Link
                     href="/admin"
-                    className="hover:text-red-500 dark:hover:text-zinc-300 transition-colors font-medium"
+                    className="inline-flex items-center gap-1 hover:text-red-500 dark:hover:text-zinc-300 transition-colors font-medium"
                 >
+                    <Lock className="w-3 h-3" />
                     Panel Admin
-                </a>
+                </Link>
             </footer>
         </section>
     );

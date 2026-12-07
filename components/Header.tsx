@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Radio, Sun, Moon } from "lucide-react";
+import Link from "next/link";
+import { Menu, X, Radio, Sun, Moon, Lock } from "lucide-react";
 
 const navItems = [
     { id: "inicio", label: "Inicio", progress: "20%" },
@@ -98,7 +99,7 @@ export default function Header() {
                 </a>
 
                 {/* NAVEGACIÓN DESKTOP CON INDICADOR ANIMADO */}
-                <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+                <nav className="hidden md:flex items-center gap-6 lg:gap-9">
                     {navItems.map((item) => {
                         const isActive = activeSection === item.id;
                         return (
@@ -121,8 +122,18 @@ export default function Header() {
                     })}
                 </nav>
 
-                {/* BOTÓN MODO CLARO/OSCURO + BOTÓN CTA CON SHIMMER */}
-                <div className="hidden md:flex items-center justify-end gap-3 min-w-[260px]">
+                {/* BOTÓN MODO CLARO/OSCURO + ADMIN + BOTÓN CTA CON SHIMMER */}
+                <div className="hidden md:flex items-center justify-end gap-2.5 shrink-0">
+                    <Link
+                        href="/admin"
+                        title="Panel de Administrador"
+                        aria-label="Panel de Administrador"
+                        className="group flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400 text-xs font-semibold transition-all duration-300 hover:scale-105 active:scale-95"
+                    >
+                        <Lock className="w-4 h-4 transition-transform duration-300 group-hover:-rotate-6" />
+                        <span>Admin</span>
+                    </Link>
+
                     <button
                         type="button"
                         onClick={toggleTheme}
@@ -151,6 +162,15 @@ export default function Header() {
 
                 {/* CONTROLES MÓVIL */}
                 <div className="flex md:hidden items-center gap-2">
+                    <Link
+                        href="/admin"
+                        aria-label="Panel de Administrador"
+                        title="Panel de Administrador"
+                        className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400 active:scale-95 transition-transform"
+                    >
+                        <Lock className="w-5 h-5" />
+                    </Link>
+
                     <button
                         type="button"
                         onClick={toggleTheme}
@@ -198,6 +218,15 @@ export default function Header() {
                             </a>
                         );
                     })}
+
+                    <Link
+                        href="/admin"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center justify-center gap-2 w-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 py-2.5 rounded-lg font-semibold text-sm border border-zinc-200 dark:border-zinc-700 transition-colors"
+                    >
+                        <Lock className="w-4 h-4" />
+                        Panel de Administrador
+                    </Link>
 
                     {activeSection !== "contacto" && (
                         <a
